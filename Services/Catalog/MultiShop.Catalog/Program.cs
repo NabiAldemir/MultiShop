@@ -23,7 +23,7 @@ builder.Services.AddScoped<IDatabaseSettings>(sp =>
 
 builder.Services.AddControllers();
 
-// 1. Swagger servisini ekle (OpenAPI yerine)
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -32,12 +32,11 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    // 2. Swagger UI middleware'ini aktif et
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "MultiShop.Catalog v1");
-        c.RoutePrefix = string.Empty; // Proje direkt açıldığında Swagger'ın gelmesini sağlar (isteğe bağlı)
+        c.RoutePrefix = string.Empty;
     });
 }
 

@@ -9,45 +9,45 @@ namespace MultiShop.Catalog.Controllers
     [ApiController]
     public class ProductImagesController : ControllerBase
     {
-        private readonly IProductImageService _ProductImageService;
+        private readonly IProductImageService _productImageService;
 
         public ProductImagesController(IProductImageService ProductImageService)
         {
-            _ProductImageService = ProductImageService;
+            _productImageService = ProductImageService;
         }
 
         [HttpGet]
         public async Task<IActionResult> ProductImageList()
         {
-            var values = await _ProductImageService.GetAllProductImagesAsync();
+            var values = await _productImageService.GetAllProductImagesAsync();
             return Ok(values);
         }
 
         [HttpGet("id")]
         public async Task<IActionResult> GetProductImageById(string id)
         {
-            var values = _ProductImageService.GetByIdProductImageAsync(id);
+            var values =await _productImageService.GetByIdProductImageAsync(id);
             return Ok(values);
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateProductImageDto(CreateProductImageDto createProductImageDto)
         {
-            await _ProductImageService.CreateProductImageAsync(createProductImageDto);
+            await _productImageService.CreateProductImageAsync(createProductImageDto);
             return Ok("Urun Gorseli Basariyla Eklendi.");
         }
 
         [HttpDelete]
         public async Task<IActionResult> DeleteProductImage(string id)
         {
-            await _ProductImageService.DeleteProductImageAsync(id);
+            await _productImageService.DeleteProductImageAsync(id);
             return Ok("Urun Gorseli Basariyla Silindi.");
         }
 
         [HttpPut]
         public async Task<IActionResult> UpdateProductImage(UpdateProductImageDto updateProductImageDto)
         {
-            await _ProductImageService.UpdateProductImageAsync(updateProductImageDto);
+            await _productImageService.UpdateProductImageAsync(updateProductImageDto);
             return Ok("Urun Gorseli Basariyla Guncellendi.");
         }
     }

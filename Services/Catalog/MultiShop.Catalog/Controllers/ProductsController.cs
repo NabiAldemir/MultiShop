@@ -9,45 +9,45 @@ namespace MultiShop.Catalog.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly IProductService _ProductService;
+        private readonly IProductService _productService;
 
         public ProductsController(IProductService ProductService)
         {
-            _ProductService = ProductService;
+            _productService = ProductService;
         }
 
         [HttpGet]
         public async Task<IActionResult> ProductList()
         {
-            var values = await _ProductService.GetAllProductsAsync();
+            var values = await _productService.GetAllProductsAsync();
             return Ok(values);
         }
 
         [HttpGet("id")]
         public async Task<IActionResult> GetProductById(string id)
         {
-            var values = _ProductService.GetByIdProductAsync(id);
+            var values =await _productService.GetByIdProductAsync(id);
             return Ok(values);
         }
 
         [HttpPost]
         public async Task<IActionResult> CreateProductDto(CreateProductDto createProductDto)
         {
-            await _ProductService.CreateProductAsync(createProductDto);
+            await _productService.CreateProductAsync(createProductDto);
             return Ok("Urun Basariyla Eklendi.");
         }
 
         [HttpDelete]
         public async Task<IActionResult> DeleteProduct(string id)
         {
-            await _ProductService.DeleteProductAsync(id);
+            await _productService.DeleteProductAsync(id);
             return Ok("Urun Basariyla Silindi.");
         }
 
         [HttpPut]
         public async Task<IActionResult> UpdateProduct(UpdateProductDto updateProductDto)
         {
-            await _ProductService.UpdateProductAsync(updateProductDto);
+            await _productService.UpdateProductAsync(updateProductDto);
             return Ok("Urun Basariyla Guncellendi.");
         }
     }
