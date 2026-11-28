@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/IdentityServer/">
+    <Project Path="IdentityServer/Multishop.IdentityServer/Multishop.IdentityServer.csproj" />
+  </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Catalog/">
     <Project Path="Services/Catalog/MultiShop.Catalog/MultiShop.Catalog.csproj" />
