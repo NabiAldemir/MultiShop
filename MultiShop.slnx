@@ -3,6 +3,13 @@
     <Project Path="IdentityServer/Multishop.IdentityServer/Multishop.IdentityServer.csproj" />
   </Folder>
   <Folder Name="/Services/" />
+  <Folder Name="/Services/Cargo/">
+    <Project Path="Services/Cargo/MultiShop.Cargo.BusinessLayer/MultiShop.Cargo.BusinessLayer.csproj" Id="18b555f9-2861-4fe6-81b4-c54713bd70c9" />
+    <Project Path="Services/Cargo/MultiShop.Cargo.DataAccessLayer/MultiShop.Cargo.DataAccessLayer.csproj" Id="c371931a-cdfd-4209-a671-072ff1950877" />
+    <Project Path="Services/Cargo/MultiShop.Cargo.DtoLayer/MultiShop.Cargo.DtoLayer.csproj" Id="af70d53b-12a9-42d3-ae88-5309d7f214f5" />
+    <Project Path="Services/Cargo/MultiShop.Cargo.EntityLayer/MultiShop.Cargo.EntityLayer.csproj" Id="6fb9c805-acf2-4354-bd4f-ad7dcebcb21a" />
+    <Project Path="Services/Cargo/MultiShop.Cargo.WebApi/MultiShop.Cargo.WebApi.csproj" Id="08c53b27-f164-4697-b832-33c2dc98f901" />
+  </Folder>
   <Folder Name="/Services/Catalog/">
     <Project Path="Services/Catalog/MultiShop.Catalog/MultiShop.Catalog.csproj" />
   </Folder>

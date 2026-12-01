@@ -24,6 +24,10 @@ namespace Multishop.IdentityServer
             {
                 Scopes = {"OrderFullPermission"}
             },
+            new ApiResource("ResourceCargo")
+            {
+                Scopes = {"CargoFullPermission"}
+            },
             new ApiResource(IdentityServerConstants.LocalApi.ScopeName)
         };
 
@@ -38,8 +42,9 @@ namespace Multishop.IdentityServer
         {
             new ApiScope("CatalogFullPermision","Full authority for catalog operations"),
             new ApiScope("CatalogReadPermission","Reading authority for catalog operations"),
-            new ApiScope("DiscountFullPermission","Reading authority for discount operations"),
-            new ApiScope("OrderFullPermission","Reading authority for order operations"),
+            new ApiScope("DiscountFullPermission","Full authority for discount operations"),
+            new ApiScope("OrderFullPermission","Full authority for order operations"),
+            new ApiScope("CargoFullPermission","Full authority for cargo operations"),
             new ApiScope(IdentityServerConstants.LocalApi.ScopeName)
         };
 
@@ -72,7 +77,7 @@ namespace Multishop.IdentityServer
                 ClientName = "MultiShop Admin User",
                 AllowedGrantTypes = GrantTypes.ClientCredentials,
                 ClientSecrets = {new Secret("multishopsecret".Sha256())},
-                AllowedScopes = { "CatalogFullPermision" , "DiscountFullPermission" , "OrderFullPermission",
+                AllowedScopes = { "CatalogFullPermision" , "DiscountFullPermission" , "OrderFullPermission", "CargoFullPermission",
                 IdentityServerConstants.LocalApi.ScopeName,
                 IdentityServerConstants.StandardScopes.Email,
                 IdentityServerConstants.StandardScopes.Profile,
